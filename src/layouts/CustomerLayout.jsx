@@ -143,7 +143,7 @@ export default function CustomerLayout() {
                 <div className="px-4 py-3 bg-surface-50 dark:bg-surface-800/50 text-[10px] text-surface-500 dark:text-surface-400 text-center border-t border-surface-200 dark:border-surface-800">
                     <p className="font-semibold text-surface-700 dark:text-surface-300 mb-1">{BUSINESS_INFO.name}</p>
                     <a href={`tel:${BUSINESS_INFO.phone.replace(/\s/g, '')}`} className="hover:text-brand-500 transition-colors block">{BUSINESS_INFO.phone}</a>
-                    <a href={`https://wa.me/905334762899`} target="_blank" rel="noopener noreferrer" className="mt-0.5 hover:text-green-500 transition-colors block">💬 WhatsApp</a>
+                    <a href={`https://wa.me/905334762899`} target="_blank" rel="noopener noreferrer" className="mt-0.5 hover:text-green-500 transition-colors block">💬 {t('contact.whatsapp')}</a>
                     <a href={BUSINESS_INFO.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-1 opacity-75 hover:text-brand-500 hover:opacity-100 transition-colors block leading-tight">
                         {BUSINESS_INFO.address}
                     </a>

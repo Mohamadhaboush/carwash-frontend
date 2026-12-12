@@ -63,7 +63,8 @@ export default function ProfilePage() {
         try {
             await userAPI.changePassword({
                 currentPassword: passwordData.currentPassword,
-                newPassword: passwordData.newPassword
+                newPassword: passwordData.newPassword,
+                confirmNewPassword: passwordData.newPasswordConfirm
             });
             toast.success(t('profile.passwordChanged'));
             setPasswordData({ currentPassword: '', newPassword: '', newPasswordConfirm: '' });

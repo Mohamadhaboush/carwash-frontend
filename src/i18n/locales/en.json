@@ -140,6 +140,7 @@
     "cancelConfirm": "Are you sure you want to cancel your appointment? This action cannot be undone.",
     "cancelSuccess": "Your appointment has been cancelled.",
     "cancelBtn": "Cancel Appointment",
+    "payBtn": "Pay",
     "adminNote": "Admin Note:",
     "pickupAddress": "Pickup Address:",
     "timeLabel": "Time:",
@@ -158,11 +159,13 @@
     "setDefault": "Set as Default",
     "defaultVehicle": "Default Vehicle",
     "modalTitle": "Add New Vehicle",
+    "editModalTitle": "Edit Vehicle",
     "plate": "Plate Number",
     "brand": "Brand",
     "model": "Model",
     "vehicleType": "Vehicle Type",
     "addSuccess": "Vehicle added successfully.",
+    "updateSuccess": "Vehicle updated successfully.",
     "deleteConfirm": "Are you sure you want to delete this vehicle?",
     "deleteSuccess": "Vehicle deleted.",
     "setDefaultSuccess": "Default vehicle updated.",
@@ -187,6 +190,8 @@
     "district": "District",
     "city": "City",
     "addSuccess": "Address added successfully.",
+    "editModalTitle": "Edit Address",
+    "updateSuccess": "Address updated successfully.",
     "deleteConfirm": "Are you sure you want to delete this address?",
     "deleteSuccess": "Address deleted.",
     "setDefaultSuccess": "Default address updated."
@@ -261,6 +266,7 @@
     "workingHours": "Working Hours",
     "openTime": "Opening Time",
     "closeTime": "Closing Time",
+    "hoursError": "Closing time must be after opening time.",
     "capacity": "Capacity",
     "capacityLabel": "Maximum Simultaneous Vehicles",
     "capacityDesc": "This number determines how many vehicles can overlap in the same time slot.",
@@ -287,6 +293,10 @@
     "individual": "INDIVIDUAL",
     "noUsers": "No customers found.",
     "setPrices": "Set Prices",
+    "statusUpdated": "Customer status updated.",
+    "deactivateConfirm": "Are you sure you want to deactivate this customer? Their open session will end and they will not be able to log in.",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
     "priceModal": "Corporate Price Settings",
     "globalPrice": "Global",
     "customPrice": "Custom Price",
@@ -344,5 +354,29 @@
   "contact": {
     "title": "Contact Information",
     "whatsapp": "WhatsApp"
+  },
+  "payment": {
+    "title": "Make Payment",
+    "subtitle": "Please complete the payment to finalize your appointment.",
+    "securePayment": "Pay Securely",
+    "processing": "Processing...",
+    "secureNote": "Secure payment with 256-bit SSL",
+    "alreadyPaid": "This appointment is already paid.",
+    "success": "Your payment has been successfully completed!",
+    "back": "Go Back"
+  },
+  "maintenance": {
+    "title": "Under Maintenance",
+    "subtitle": "We are currently working on our system to provide you with better service.",
+    "etaTitle": "Estimated Time",
+    "etaDesc": "We'll be back in approximately 30 minutes.",
+    "contactUs": "Contact Us",
+    "thanks": "Thank you for your understanding. — NYG Auto Garage Team"
+  },
+  "loginBanner": {
+    "titlePart1": "Premium Care",
+    "titlePart2": "For Your Car",
+    "subtitle1": "Create an appointment in seconds, leave your car in expert hands.",
+    "subtitle2": "NYG Auto Garage is always with you for reliable, fast, and professional service."
   }
 }

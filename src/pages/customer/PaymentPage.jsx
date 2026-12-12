@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 
 export default function PaymentPage() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const appointmentId = searchParams.get('appointmentId');
@@ -25,7 +25,7 @@ export default function PaymentPage() {
                 const res = await appointmentAPI.getMyById(appointmentId);
                 // Eğer zaten ödenmişse randevular sayfasına yönlendir
                 if (res.data.isPaid) {
-                    toast.success('Bu randevu zaten ödenmiş.');
+                    toast.success(t('payment.alreadyPaid'));
                     navigate('/appointments');
                     return;
                 }
@@ -44,7 +44,7 @@ export default function PaymentPage() {
         setIsProcessing(true);
         try {
             await appointmentAPI.pay(appointmentId);
-            toast.success('Ödeme işleminiz başarıyla tamamlandı!', { duration: 4000 });
+            toast.success(t('payment.success'), { duration: 4000 });
             navigate('/appointments');
         } catch (error) {
             // Global interceptor handles the error toast
@@ -61,7 +61,7 @@ export default function PaymentPage() {
     return (
         <div className="max-w-lg mx-auto py-8">
             <button onClick={() => navigate('/appointments')} className="btn-ghost mb-6 pl-0">
-                <ArrowLeft className="w-5 h-5 mr-2" /> Geri Dön
+                <ArrowLeft className="w-5 h-5 mr-2" /> {t('payment.back')}
             </button>
 
             <div className="card p-8 animate-fade-in relative overflow-hidden">
@@ -71,27 +71,27 @@ export default function PaymentPage() {
                     <div className="w-16 h-16 bg-brand-50 dark:bg-brand-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                         <CreditCard className="w-8 h-8 text-brand-600" />
                     </div>
-                    <h2 className="text-2xl font-bold text-surface-900 dark:text-white">Ödeme Yap</h2>
-                    <p className="text-surface-500 mt-2">Randevunuzu tamamlamak için ödeme işlemini gerçekleştirin.</p>
+                    <h2 className="text-2xl font-bold text-surface-900 dark:text-white">{t('payment.title')}</h2>
+                    <p className="text-surface-500 mt-2">{t('payment.subtitle')}</p>
                 </div>
 
                 <div className="bg-surface-50 dark:bg-surface-800/50 rounded-xl p-5 mb-8 border border-surface-200 dark:border-surface-700">
                     <div className="flex justify-between mb-3 text-sm">
-                        <span className="text-surface-500">Hizmet</span>
+                        <span className="text-surface-500">{t('appointment.appointmentService')}</span>
                         <span className="font-medium text-surface-900 dark:text-white">{appointment.serviceName}</span>
                     </div>
                     <div className="flex justify-between mb-3 text-sm">
-                        <span className="text-surface-500">Araç</span>
+                        <span className="text-surface-500">{t('appointment.appointmentVehicle')}</span>
                         <span className="font-medium text-surface-900 dark:text-white">{appointment.vehiclePlate}</span>
                     </div>
                     <div className="flex justify-between mb-3 text-sm">
-                        <span className="text-surface-500">Tarih</span>
+                        <span className="text-surface-500">{t('appointment.appointmentDate')}</span>
                         <span className="font-medium text-surface-900 dark:text-white">
-                            {new Date(appointment.appointmentDate).toLocaleDateString('tr-TR')} {appointment.appointmentTime.substring(0,5)}
+                            {new Date(appointment.appointmentDate).toLocaleDateString(i18n.language === 'tr' ? 'tr-TR' : 'en-US')} {appointment.appointmentTime.substring(0,5)}
                         </span>
                     </div>
                     <div className="flex justify-between pt-3 border-t border-surface-200 dark:border-surface-700 mt-3">
-                        <span className="font-medium text-surface-900 dark:text-white">Toplam Tutar</span>
+                        <span className="font-medium text-surface-900 dark:text-white">{t('appointment.totalAmount')}</span>
                         <span className="text-xl font-bold text-brand-600">{appointment.totalPrice} ₺</span>
                     </div>
                 </div>
@@ -104,18 +104,18 @@ export default function PaymentPage() {
                     {isProcessing ? (
                         <>
                             <Loader2 className="w-5 h-5 animate-spin" />
-                            İşleniyor...
+                            {t('payment.processing')}
                         </>
                     ) : (
                         <>
                             <ShieldCheck className="w-5 h-5" />
-                            {appointment.totalPrice} ₺ Güvenli Öde
+                            {appointment.totalPrice} ₺ {t('payment.securePayment')}
                         </>
                     )}
                 </button>
 
                 <p className="text-center text-xs text-surface-400 mt-6 flex items-center justify-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> 256-bit SSL ile güvenli ödeme
+                    <CheckCircle2 className="w-3 h-3" /> {t('payment.secureNote')}
                 </p>
             </div>
         </div>

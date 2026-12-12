@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { vehicleAPI } from '../../api';
-import { Car, Plus, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
+import { Car, Plus, Pencil, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
+
+const EMPTY_FORM = { plateNumber: '', brand: '', model: '', vehicleType: 'SEDAN' };
 
 export default function VehiclesPage() {
     const { t } = useTranslation();
@@ -10,12 +12,8 @@ export default function VehiclesPage() {
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const [formData, setFormData] = useState({
-        plateNumber: '',
-        brand: '',
-        model: '',
-        vehicleType: 'SEDAN'
-    });
+    const [editingId, setEditingId] = useState(null);
+    const [formData, setFormData] = useState(EMPTY_FORM);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const fetchVehicles = async () => {
@@ -34,14 +32,35 @@ export default function VehiclesPage() {
         fetchVehicles();
     }, []);
 
+    const openAddModal = () => {
+        setEditingId(null);
+        setFormData(EMPTY_FORM);
+        setIsModalOpen(true);
+    };
+
+    const openEditModal = (vehicle) => {
+        setEditingId(vehicle.id);
+        setFormData({
+            plateNumber: vehicle.plateNumber,
+            brand: vehicle.brand,
+            model: vehicle.model,
+            vehicleType: vehicle.vehicleType
+        });
+        setIsModalOpen(true);
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
         try {
-            await vehicleAPI.addVehicle(formData);
-            toast.success(t('vehicles.addSuccess'));
+            if (editingId) {
+                await vehicleAPI.updateVehicle(editingId, formData);
+                toast.success(t('vehicles.updateSuccess'));
+            } else {
+                await vehicleAPI.addVehicle(formData);
+                toast.success(t('vehicles.addSuccess'));
+            }
             setIsModalOpen(false);
-            setFormData({ plateNumber: '', brand: '', model: '', vehicleType: 'SEDAN' });
             fetchVehicles();
         } catch (error) {
             // Interceptor handles toast
@@ -83,7 +102,7 @@ export default function VehiclesPage() {
                     </h2>
                     <p className="text-sm text-surface-500 mt-1">{t('vehicles.subtitle')}</p>
                 </div>
-                <button onClick={() => setIsModalOpen(true)} className="btn-primary">
+                <button onClick={openAddModal} className="btn-primary">
                     <Plus className="w-5 h-5" />
                     {t('vehicles.addNew')}
                 </button>
@@ -102,7 +121,7 @@ export default function VehiclesPage() {
                     </div>
                     <h3 className="text-lg font-semibold text-surface-900 dark:text-white mb-2">{t('vehicles.noVehicles')}</h3>
                     <p className="text-surface-500 max-w-sm mb-6">{t('vehicles.noVehiclesDesc')}</p>
-                    <button onClick={() => setIsModalOpen(true)} className="btn-secondary">
+                    <button onClick={openAddModal} className="btn-secondary">
                         {t('vehicles.addFirst')}
                     </button>
                 </div>
@@ -141,13 +160,22 @@ export default function VehiclesPage() {
                                     </span>
                                 )}
 
-                                <button
-                                    onClick={() => handleDelete(vehicle.id)}
-                                    className="text-surface-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1.5 rounded-lg transition"
-                                    title={t('common.delete')}
-                                >
-                                    <Trash2 className="w-4 h-4" />
-                                </button>
+                                <div className="flex items-center gap-1">
+                                    <button
+                                        onClick={() => openEditModal(vehicle)}
+                                        className="text-surface-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 p-1.5 rounded-lg transition"
+                                        title={t('common.edit')}
+                                    >
+                                        <Pencil className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                        onClick={() => handleDelete(vehicle.id)}
+                                        className="text-surface-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1.5 rounded-lg transition"
+                                        title={t('common.delete')}
+                                    >
+                                        <Trash2 className="w-4 h-4" />
+                                    </button>
+                                </div>
                             </div>
 
                         </div>
@@ -161,7 +189,7 @@ export default function VehiclesPage() {
                     <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}></div>
                     <div className="relative bg-white dark:bg-surface-900 rounded-2xl shadow-xl w-full max-w-md animate-scale-in">
                         <div className="p-6 border-b border-surface-100 dark:border-surface-800">
-                            <h3 className="text-lg font-bold text-surface-900 dark:text-white">{t('vehicles.modalTitle')}</h3>
+                            <h3 className="text-lg font-bold text-surface-900 dark:text-white">{editingId ? t('vehicles.editModalTitle') : t('vehicles.modalTitle')}</h3>
                         </div>
 
                         <form onSubmit={handleSubmit} className="p-6 space-y-4">

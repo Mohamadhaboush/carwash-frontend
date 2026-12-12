@@ -140,6 +140,7 @@
     "cancelConfirm": "Randevunuzu iptal etmek istediğinize emin misiniz? Bu işlem geri alınamaz.",
     "cancelSuccess": "Randevunuz iptal edildi.",
     "cancelBtn": "Randevuyu İptal Et",
+    "payBtn": "Öde",
     "adminNote": "Admin Notu:",
     "pickupAddress": "Alım Adresi:",
     "timeLabel": "Saat:",
@@ -158,11 +159,13 @@
     "setDefault": "Varsayılan Yap",
     "defaultVehicle": "Varsayılan Araç",
     "modalTitle": "Yeni Araç Ekle",
+    "editModalTitle": "Aracı Düzenle",
     "plate": "Plaka",
     "brand": "Marka",
     "model": "Model",
     "vehicleType": "Araç Tipi",
     "addSuccess": "Araç başarıyla eklendi.",
+    "updateSuccess": "Araç başarıyla güncellendi.",
     "deleteConfirm": "Bu aracı silmek istediğinize emin misiniz?",
     "deleteSuccess": "Araç silindi.",
     "setDefaultSuccess": "Varsayılan araç güncellendi.",
@@ -187,6 +190,8 @@
     "district": "İlçe",
     "city": "İl",
     "addSuccess": "Adres başarıyla eklendi.",
+    "editModalTitle": "Adresi Düzenle",
+    "updateSuccess": "Adres başarıyla güncellendi.",
     "deleteConfirm": "Bu adresi silmek istediğinize emin misiniz?",
     "deleteSuccess": "Adres silindi.",
     "setDefaultSuccess": "Varsayılan adres güncellendi."
@@ -261,6 +266,7 @@
     "workingHours": "Çalışma Saatleri",
     "openTime": "Açılış Saati",
     "closeTime": "Kapanış Saati",
+    "hoursError": "Kapanış saati açılış saatinden sonra olmalıdır.",
     "capacity": "Kapasite",
     "capacityLabel": "Aynı Anda Yıkanabilen Araç Kapasitesi",
     "capacityDesc": "Bu sayı, aynı saat diliminde kaç adet aracın çakışmasına izin verileceğini belirler.",
@@ -287,6 +293,10 @@
     "individual": "BİREYSEL",
     "noUsers": "Kayıtlı müşteri bulunamadı.",
     "setPrices": "Fiyat Ayarla",
+    "statusUpdated": "Müşteri durumu güncellendi.",
+    "deactivateConfirm": "Bu müşteriyi pasif yapmak istediğinize emin misiniz? Açık oturumu kapanır ve tekrar giriş yapamaz.",
+    "activate": "Aktif Yap",
+    "deactivate": "Pasif Yap",
     "priceModal": "Kurumsal Fiyat Ayarları",
     "globalPrice": "Global",
     "customPrice": "Özel Fiyat",
@@ -344,5 +354,29 @@
   "contact": {
     "title": "İletişim Bilgileri",
     "whatsapp": "WhatsApp"
+  },
+  "payment": {
+    "title": "Ödeme Yap",
+    "subtitle": "Randevunuzu tamamlamak için ödeme işlemini gerçekleştirin.",
+    "securePayment": "Güvenli Öde",
+    "processing": "İşleniyor...",
+    "secureNote": "256-bit SSL ile güvenli ödeme",
+    "alreadyPaid": "Bu randevu zaten ödenmiş.",
+    "success": "Ödeme işleminiz başarıyla tamamlandı!",
+    "back": "Geri Dön"
+  },
+  "maintenance": {
+    "title": "Bakım Modundayız",
+    "subtitle": "Size daha iyi hizmet verebilmek için sistemimizde kısa süreli bir çalışma yapıyoruz.",
+    "etaTitle": "Tahmini Süre",
+    "etaDesc": "Yaklaşık 30 dakika içinde geri döneceğiz.",
+    "contactUs": "Bize Ulaşın",
+    "thanks": "Anlayışınız için teşekkür ederiz. — NYG Auto Garage Ekibi"
+  },
+  "loginBanner": {
+    "titlePart1": "Aracınız İçin",
+    "titlePart2": "Premium Bakım",
+    "subtitle1": "Saniyeler içinde randevu oluşturun, aracınızı uzman ellere teslim edin.",
+    "subtitle2": "Güvenilir, hızlı ve profesyonel hizmet için NYG Auto Garage her zaman yanınızda."
   }
 }

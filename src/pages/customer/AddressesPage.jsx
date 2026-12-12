@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { addressAPI } from '../../api';
-import { MapPin, Plus, Trash2, CheckCircle2, Home, Building2, Map, Loader2 } from 'lucide-react';
+import { MapPin, Plus, Pencil, Trash2, CheckCircle2, Home, Building2, Map, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
+
+const EMPTY_FORM = { label: '', street: '', district: '', city: '', postalCode: '' };
 
 export default function AddressesPage() {
     const { t } = useTranslation();
@@ -10,13 +12,8 @@ export default function AddressesPage() {
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const [formData, setFormData] = useState({
-        label: '',
-        street: '',
-        district: '',
-        city: '',
-        postalCode: ''
-    });
+    const [editingId, setEditingId] = useState(null);
+    const [formData, setFormData] = useState(EMPTY_FORM);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const fetchAddresses = async () => {
@@ -35,14 +32,37 @@ export default function AddressesPage() {
         fetchAddresses();
     }, []);
 
+    const openAddModal = () => {
+        setEditingId(null);
+        setFormData(EMPTY_FORM);
+        setIsModalOpen(true);
+    };
+
+    const openEditModal = (address) => {
+        setEditingId(address.id);
+        setFormData({
+            label: address.label || '',
+            street: address.street || '',
+            district: address.district || '',
+            city: address.city || '',
+            postalCode: address.postalCode || '',
+            country: address.country
+        });
+        setIsModalOpen(true);
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
         try {
-            await addressAPI.addAddress(formData);
-            toast.success(t('addresses.addSuccess'));
+            if (editingId) {
+                await addressAPI.updateAddress(editingId, formData);
+                toast.success(t('addresses.updateSuccess'));
+            } else {
+                await addressAPI.addAddress(formData);
+                toast.success(t('addresses.addSuccess'));
+            }
             setIsModalOpen(false);
-            setFormData({ label: '', street: '', district: '', city: '', postalCode: '' });
             fetchAddresses();
         } catch (error) {
             // Interceptor handles toast
@@ -91,7 +111,7 @@ export default function AddressesPage() {
                     </h2>
                     <p className="text-sm text-surface-500 mt-1">{t('addresses.subtitle')}</p>
                 </div>
-                <button onClick={() => setIsModalOpen(true)} className="btn-primary">
+                <button onClick={openAddModal} className="btn-primary">
                     <Plus className="w-5 h-5" />
                     {t('addresses.addNew')}
                 </button>
@@ -110,7 +130,7 @@ export default function AddressesPage() {
                     </div>
                     <h3 className="text-lg font-semibold text-surface-900 dark:text-white mb-2">{t('addresses.noAddresses')}</h3>
                     <p className="text-surface-500 max-w-sm mb-6">{t('addresses.noAddressesDesc')}</p>
-                    <button onClick={() => setIsModalOpen(true)} className="btn-secondary">
+                    <button onClick={openAddModal} className="btn-secondary">
                         {t('addresses.addFirst')}
                     </button>
                 </div>
@@ -153,13 +173,22 @@ export default function AddressesPage() {
                                     </span>
                                 )}
 
-                                <button
-                                    onClick={() => handleDelete(address.id)}
-                                    className="text-surface-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1.5 rounded-lg transition"
-                                    title={t('common.delete')}
-                                >
-                                    <Trash2 className="w-4 h-4" />
-                                </button>
+                                <div className="flex items-center gap-1">
+                                    <button
+                                        onClick={() => openEditModal(address)}
+                                        className="text-surface-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 p-1.5 rounded-lg transition"
+                                        title={t('common.edit')}
+                                    >
+                                        <Pencil className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                        onClick={() => handleDelete(address.id)}
+                                        className="text-surface-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1.5 rounded-lg transition"
+                                        title={t('common.delete')}
+                                    >
+                                        <Trash2 className="w-4 h-4" />
+                                    </button>
+                                </div>
                             </div>
 
                         </div>
@@ -173,7 +202,7 @@ export default function AddressesPage() {
                     <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}></div>
                     <div className="relative bg-white dark:bg-surface-900 rounded-2xl shadow-xl w-full max-w-md animate-scale-in">
                         <div className="p-6 border-b border-surface-100 dark:border-surface-800">
-                            <h3 className="text-lg font-bold text-surface-900 dark:text-white">{t('addresses.modalTitle')}</h3>
+                            <h3 className="text-lg font-bold text-surface-900 dark:text-white">{editingId ? t('addresses.editModalTitle') : t('addresses.modalTitle')}</h3>
                         </div>
 
                         <form onSubmit={handleSubmit} className="p-6 space-y-4">

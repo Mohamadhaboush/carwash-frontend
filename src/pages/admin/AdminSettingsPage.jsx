@@ -52,6 +52,9 @@ export default function AdminSettingsPage() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (settings.businessOpenTime.substring(0, 5) >= settings.businessCloseTime.substring(0, 5)) {
+            return toast.error(t('settings.hoursError'));
+        }
         setIsSaving(true);
         try {
             await adminAPI.updateSettings(settings);

@@ -1,7 +1,10 @@
 import React from 'react';
 import { Hammer, Clock, Phone, Mail } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function MaintenancePage() {
+    const { t } = useTranslation();
+
     return (
         <div className="min-h-screen flex items-center justify-center bg-surface-50 dark:bg-surface-950 p-4">
             <div className="max-w-md w-full text-center space-y-8 animate-fade-in">
@@ -13,10 +16,10 @@ export default function MaintenancePage() {
                 
                 <div className="space-y-4">
                     <h1 className="text-4xl font-bold text-surface-900 dark:text-white tracking-tight">
-                        Bakım Modundayız
+                        {t('maintenance.title')}
                     </h1>
                     <p className="text-lg text-surface-600 dark:text-surface-400">
-                        Size daha iyi hizmet verebilmek için sistemimizde kısa süreli bir çalışma yapıyoruz.
+                        {t('maintenance.subtitle')}
                     </p>
                 </div>
 
@@ -26,13 +29,13 @@ export default function MaintenancePage() {
                             <Clock className="w-6 h-6 text-blue-600" />
                         </div>
                         <div>
-                            <h3 className="font-bold text-surface-900 dark:text-white">Tahmini Süre</h3>
-                            <p className="text-sm text-surface-500">Yaklaşık 30 dakika içinde geri döneceğiz.</p>
+                            <h3 className="font-bold text-surface-900 dark:text-white">{t('maintenance.etaTitle')}</h3>
+                            <p className="text-sm text-surface-500">{t('maintenance.etaDesc')}</p>
                         </div>
                     </div>
 
                     <div className="pt-6 border-t border-surface-100 dark:border-surface-800">
-                        <h3 className="text-sm font-semibold text-surface-400 uppercase tracking-wider mb-4">Bize Ulaşın</h3>
+                        <h3 className="text-sm font-semibold text-surface-400 uppercase tracking-wider mb-4">{t('maintenance.contactUs')}</h3>
                         <div className="flex flex-col gap-3">
                             <a href="tel:05334762899" className="flex items-center gap-3 text-surface-600 dark:text-surface-300 hover:text-brand-600 transition-colors">
                                 <Phone className="w-4 h-4" />
@@ -47,7 +50,7 @@ export default function MaintenancePage() {
                 </div>
 
                 <p className="text-xs text-surface-400">
-                    Anlayışınız için teşekkür ederiz. — NYG Auto Garage Ekibi
+                    {t('maintenance.thanks')}
                 </p>
             </div>
         </div>

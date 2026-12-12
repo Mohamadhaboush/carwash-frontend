@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { adminAPI, companyPriceAPI, serviceAPI } from '../../api';
-import { Users, Building2, User as UserIcon, Loader2, Tag, X, Save, Trash2 } from 'lucide-react';
+import { Users, Building2, User as UserIcon, Loader2, Tag, X, Save, Trash2, Power, PowerOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 
@@ -35,6 +35,17 @@ export default function AdminUsersPage() {
     useEffect(() => {
         fetchUsers(0);
     }, []);
+
+    const handleToggleStatus = async (u) => {
+        if (u.active && !window.confirm(t('users.deactivateConfirm'))) return;
+        try {
+            await adminAPI.toggleUserStatus(u.id);
+            toast.success(t('users.statusUpdated'));
+            fetchUsers(page);
+        } catch {
+            // toast shown by interceptor
+        }
+    };
 
     const openPriceModal = async (user) => {
         setPriceModal({ user });
@@ -144,6 +155,7 @@ export default function AdminUsersPage() {
                                             <div className="font-semibold text-surface-900 dark:text-white flex items-center gap-2">
                                                 {u.firstName} {u.lastName}
                                                 {u.role === 'ADMIN' && <span className="badge bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300">ADMIN</span>}
+                                                {!u.active && <span className="badge bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300">{t('common.passive')}</span>}
                                             </div>
                                             {u.userType === 'CORPORATE' && (
                                                 <div className="text-xs text-surface-500 mt-0.5">{u.companyName} ({u.taxNumber})</div>
@@ -163,6 +175,15 @@ export default function AdminUsersPage() {
                                                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/20 dark:text-amber-400 transition"
                                                 >
                                                     <Tag className="w-3.5 h-3.5" /> {t('users.setPrices')}
+                                                </button>
+                                            )}
+                                            {u.role !== 'ADMIN' && (
+                                                <button
+                                                    onClick={() => handleToggleStatus(u)}
+                                                    className="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-100 text-surface-600 hover:bg-surface-200 dark:bg-surface-800 dark:text-surface-300 transition"
+                                                >
+                                                    {u.active ? <PowerOff className="w-3.5 h-3.5" /> : <Power className="w-3.5 h-3.5 text-emerald-500" />}
+                                                    {u.active ? t('users.deactivate') : t('users.activate')}
                                                 </button>
                                             )}
                                         </td>

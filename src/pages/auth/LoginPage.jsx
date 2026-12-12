@@ -176,15 +176,16 @@ export default function LoginPage() {
                     </div>
                     <div className="block"> 
                     <h3 className="text-4xl lg:text-4xl font-bold text-white mb-6 leading-tight">
-                        Aracınız İçin <br />
-                        <span className="text-yellow-500">Premium Bakım</span>
+                        {t('loginBanner.titlePart1')} <br />
+                        <span className="text-yellow-500">{t('loginBanner.titlePart2')}</span>
                     </h3>
 
                     </div>
                     <div className="block max-w-md">
                     <p className="text-surface-200 text-lg lg:text-xl leading-relaxed">
-                        Saniyeler içinde randevu oluşturun, aracınızı uzman ellere teslim edin.
-                        Güvenilir, hızlı ve profesyonel hizmet için <span className="font-semibold text-white">NYG Auto Garage</span> her zaman yanınızda.
+                        {t('loginBanner.subtitle1')}
+                        <br />
+                        {t('loginBanner.subtitle2')}
                     </p>
                     </div>
                     {/* Business Info Box */}

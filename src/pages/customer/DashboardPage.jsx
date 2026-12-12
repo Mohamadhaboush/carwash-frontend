@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 
 export default function DashboardPage() {
     const { user } = useAuth();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [appointments, setAppointments] = useState([]);
     const [vehicles, setVehicles] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -103,7 +103,7 @@ export default function DashboardPage() {
                                         <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-600 flex flex-col items-center justify-center flex-shrink-0">
                                             <span className="text-sm font-bold leading-tight">{app.appointmentDate.split('-')[2]}</span>
                                             <span className="text-[10px] uppercase font-semibold leading-tight">
-                                                {new Date(app.appointmentDate).toLocaleString('tr-TR', { month: 'short' })}
+                                                {new Date(app.appointmentDate).toLocaleString(i18n.language === 'tr' ? 'tr-TR' : 'en-US', { month: 'short' })}
                                             </span>
                                         </div>
                                         <div>

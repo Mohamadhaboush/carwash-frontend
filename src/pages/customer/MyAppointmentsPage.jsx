@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { appointmentAPI } from '../../api';
-import { CalendarDays, Ban, Loader2, Info } from 'lucide-react';
+import { CalendarDays, Ban, CreditCard, Loader2, Info } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 
 export default function MyAppointmentsPage() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [appointments, setAppointments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(0);
@@ -99,7 +99,7 @@ export default function MyAppointmentsPage() {
                                     </span>
                                     <div className="flex flex-col md:items-center">
                                         <span className="text-sm font-bold text-brand-600 uppercase">
-                                            {new Date(app.appointmentDate).toLocaleString(undefined, { month: 'long', year: 'numeric' })}
+                                            {new Date(app.appointmentDate).toLocaleString(i18n.language === 'tr' ? 'tr-TR' : 'en-US', { month: 'long', year: 'numeric' })}
                                         </span>
                                         <span className="text-sm font-medium text-surface-600 dark:text-surface-400">
                                             {t('myAppointments.timeLabel')} {app.appointmentTime.substring(0, 5)}
@@ -149,6 +149,11 @@ export default function MyAppointmentsPage() {
                                 {/* Actions */}
                                 {['PENDING', 'APPROVED'].includes(app.status) && (
                                     <div className="mt-5 pt-4 border-t border-surface-100 dark:border-surface-800 flex items-center justify-end gap-3">
+                                        {app.paymentRequired && !app.isPaid && (
+                                            <Link to={`/payment?appointmentId=${app.id}`} className="btn-primary py-2 px-4">
+                                                <CreditCard className="w-4 h-4" /> {t('myAppointments.payBtn')}
+                                            </Link>
+                                        )}
                                         <button
                                             onClick={() => handleCancel(app.id)}
                                             className="btn-danger bg-red-50 text-red-600 border-none hover:bg-red-100 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 py-2 px-4 shadow-none"

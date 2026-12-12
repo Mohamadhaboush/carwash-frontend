@@ -113,7 +113,9 @@ api.interceptors.response.use(
             error.message ||
             'Bir hata oluştu';
 
-        if (status === 400) {
+        if (!error.response) {
+            toast.error('Sunucuya ulaşılamıyor. Backend çalışıyor mu?');
+        } else if (status === 400) {
             toast.error(message);
         } else if (status === 403) {
             toast.error('Bu işlem için yetkiniz yok.');
